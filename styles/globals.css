@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #7db4ff;
+  --color-primary-dark: #5aa2ff;
+  --color-accent: #5aa2ff;
+  --color-steel: #6b7280;
+  --color-steel-light: #5aa2ff;
+  --color-dark: #071426;
+  --color-dark-card: #0d2140;
+  --color-dark-border: #1e3a63;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow), var(--font-inter), ui-sans-serif, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+  }
+}
+
+body {
+  @apply bg-[#071426] font-sans text-gray-100 antialiased;
+}
+
+::selection {
+  @apply bg-[#2563eb]/30 text-white;
+}
+
+:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* In a layer so utility classes on the same element can override these */
+@layer components {
+  .section-padding {
+    @apply px-4 py-16 md:px-8 md:py-24 lg:px-12;
+  }
+
+  .section-alt {
+    @apply border-y border-[#1e3a63] bg-[#0a1b33];
+  }
+
+  .blueprint-grid {
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .container-custom {
+    @apply mx-auto max-w-7xl;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-[#5aa2ff];
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-[#3b82f6] to-[#93c5fd] bg-clip-text text-transparent;
+  }
+
+  .card-industrial {
+    @apply rounded-md border border-[#1e3a63] bg-[#0d2140] transition-colors duration-300 hover:border-[#3b82f6]/50;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#2563eb] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#1d4ed8] disabled:opacity-60;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-[#3b82f6] px-6 py-3 font-semibold text-[#7db4ff] transition-colors hover:bg-[#2563eb] hover:text-white;
+  }
+
+  .input-field {
+    @apply w-full rounded-md border border-[#2c4d7d] bg-[#0d2140] px-4 py-3 text-white placeholder:text-gray-500 focus:border-[#3b82f6] focus:outline-none focus:ring-1 focus:ring-[#3b82f6];
+  }
+
+  .admin-sidebar-link {
+    @apply flex items-center gap-3 rounded-lg px-4 py-3 text-gray-400 transition-colors hover:bg-[#1e3a63] hover:text-white;
+  }
+
+  .admin-sidebar-link.active {
+    @apply bg-[#2563eb]/20 text-[#7db4ff];
+  }
+}
