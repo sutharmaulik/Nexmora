@@ -1,5 +1,6 @@
 import { ref, uploadBytes, getDownloadURL, deleteObject } from "firebase/storage";
 import { storage } from "@/firebase/config";
+import { compressImage } from "@/utils/compressImage";
 
 function requireStorage() {
   if (!storage) throw new Error("Firebase Storage is not configured");
@@ -10,8 +11,9 @@ export async function uploadImage(
   file: File,
   path: string
 ): Promise<string> {
-  const storageRef = ref(requireStorage(), `${path}/${Date.now()}_${file.name}`);
-  const snapshot = await uploadBytes(storageRef, file);
+  const upload = await compressImage(file);
+  const storageRef = ref(requireStorage(), `${path}/${Date.now()}_${upload.name}`);
+  const snapshot = await uploadBytes(storageRef, upload);
   return getDownloadURL(snapshot.ref);
 }
 
