@@ -1,6 +1,6 @@
 # Firebase Setup Checklist — Nexmora
 
-Complete these steps in [Firebase Console](https://console.firebase.google.com/project/nexmora-2d307) for the website and admin panel to work.
+Complete these steps in [Firebase Console](https://console.firebase.google.com/project/nexmora-4baa0) for the website and admin panel to work.
 
 ## 1. Authentication (Admin login)
 
@@ -17,7 +17,7 @@ Complete these steps in [Firebase Console](https://console.firebase.google.com/p
    ```bash
    npm install -g firebase-tools
    firebase login
-   firebase use nexmora-2d307
+   firebase use nexmora-4baa0
    firebase deploy --only firestore:rules
    ```
    Or paste `firestore.rules` manually in Console → Firestore → **Rules** → **Publish**

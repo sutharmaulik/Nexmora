@@ -44,15 +44,23 @@ export default function AdminSettingsPage() {
   const handleLogo = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const url = await uploadImage(file, "settings");
-    setSettings((prev) => ({ ...prev, logoUrl: url }));
+    try {
+      const url = await uploadImage(file, "settings");
+      setSettings((prev) => ({ ...prev, logoUrl: url }));
+    } catch (err) {
+      alert(err instanceof Error ? `Upload failed: ${err.message}` : "Image upload failed");
+    }
   };
 
   const handleHero = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const url = await uploadImage(file, "settings");
-    setSettings((prev) => ({ ...prev, heroImageUrl: url }));
+    try {
+      const url = await uploadImage(file, "settings");
+      setSettings((prev) => ({ ...prev, heroImageUrl: url }));
+    } catch (err) {
+      alert(err instanceof Error ? `Upload failed: ${err.message}` : "Image upload failed");
+    }
   };
 
   const handleSave = async () => {

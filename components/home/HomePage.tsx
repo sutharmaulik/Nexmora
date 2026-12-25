@@ -180,8 +180,8 @@ export function HomePage() {
               {products.slice(0, 4).map((p) => (
                 <Link key={p.id} href="/products" className="card-industrial overflow-hidden">
                   {p.imageUrl && (
-                    <div className="relative h-48">
-                      <Image src={p.imageUrl} alt={p.title} fill className="object-cover" />
+                    <div className="relative aspect-square bg-[#102a4f]">
+                      <Image src={p.imageUrl} alt={p.title} fill className="object-contain" />
                     </div>
                   )}
                   <div className="p-4">

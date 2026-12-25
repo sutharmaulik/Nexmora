@@ -35,7 +35,7 @@ const links = [
 ];
 
 export function AdminLayout({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, "") || "/";
   const { logout } = useAuthContext();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 

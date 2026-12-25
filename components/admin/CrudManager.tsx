@@ -116,7 +116,7 @@ export function CrudManager<T extends { id?: string; title: string; status?: Sta
       console.error("Image upload failed:", err);
       setUploadError(
         err instanceof Error
-          ? `Upload failed: ${err.message}. Ensure Firebase Storage is enabled and storage.rules are deployed.`
+          ? `Upload failed: ${err.message}`
           : "Image upload failed"
       );
     } finally {

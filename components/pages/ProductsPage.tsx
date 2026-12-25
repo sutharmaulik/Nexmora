@@ -74,17 +74,17 @@ function ProductsContent() {
                   className="card-industrial overflow-hidden text-left"
                 >
                   {p.imageUrl ? (
-                    <div className="relative h-52">
+                    <div className="relative aspect-square bg-[#102a4f]">
                       <Image
                         src={p.imageUrl}
                         alt={p.title}
                         fill
-                        className="object-cover"
+                        className="object-contain"
                         unoptimized
                       />
                     </div>
                   ) : (
-                    <div className="flex h-52 items-center justify-center bg-[#102a4f] text-xs text-gray-600">
+                    <div className="flex aspect-square items-center justify-center bg-[#102a4f] text-xs text-gray-600">
                       No image
                     </div>
                   )}
@@ -113,6 +113,11 @@ function ProductsContent() {
               <h2 className="text-2xl font-bold">{selected.title}</h2>
               <button onClick={() => setSelected(null)} aria-label="Close" className="text-2xl leading-none text-gray-400 hover:text-white">×</button>
             </div>
+            {selected.imageUrl && (
+              <div className="relative mt-4 h-[50vh] rounded-lg bg-[#102a4f]">
+                <Image src={selected.imageUrl} alt={selected.title} fill className="object-contain" unoptimized />
+              </div>
+            )}
             <p className="mt-2 text-gray-400">{selected.description}</p>
             {selected.specifications && (
               <div className="mt-4">

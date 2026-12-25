@@ -28,7 +28,7 @@ function getLoginErrorMessage(err: unknown): string {
       case "auth/api-key-not-valid.-please-pass-a-valid-api-key.":
         return "Invalid Firebase API key. Check NEXT_PUBLIC_FIREBASE_API_KEY in .env.local.";
       case "auth/configuration-not-found":
-        return "Email/Password sign-in is not enabled. In Firebase Console → nexmora-2d307 → Authentication → click Get started → Sign-in method → enable Email/Password → Save. Then add a user under Users.";
+        return "Email/Password sign-in is not enabled. In Firebase Console → nexmora-4baa0 → Authentication → click Get started → Sign-in method → enable Email/Password → Save. Then add a user under Users.";
       default:
         return err.message || "Login failed. Check Firebase setup.";
     }

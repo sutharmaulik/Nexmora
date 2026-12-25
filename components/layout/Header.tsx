@@ -24,7 +24,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, "") || "/";
   const { settings } = useSettings();
 
   const handleSearch = (e: React.FormEvent) => {

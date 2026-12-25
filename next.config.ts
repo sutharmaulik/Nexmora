@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
+  // Builds about/index.html instead of about.html, so pages open on any web server without rewrite rules.
+  trailingSlash: true,
 
   images: {
     unoptimized: true,

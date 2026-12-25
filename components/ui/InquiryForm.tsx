@@ -88,7 +88,7 @@ export function InquiryForm({
           () =>
             reject(
               new Error(
-                "Request timed out. Enable Firestore Database in Firebase Console (project: nexmora-2d307)."
+                "Request timed out. Enable Firestore Database in Firebase Console (project: nexmora-4baa0)."
               )
             ),
           12000
